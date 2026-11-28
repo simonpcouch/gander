@@ -60,3 +60,10 @@ test_that("selected_variables works for unstructured text", {
   seln <- selected_variables("here's some tomfoolery (")
   expect_equal(seln, c("here's", "some", "tomfoolery", "("))
 })
+
+test_that("fetch_env_context matches object names literally, not as regexes", {
+  env <- new_environment(data = list("foo(" = 1, "a.b" = 2))
+
+  expect_equal(fetch_env_context("", "axb", env), character(0))
+  expect_true(any(grepl("a.b", fetch_env_context("", "plot a.b", env), fixed = TRUE)))
+})

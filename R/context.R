@@ -29,7 +29,7 @@ fetch_env_context <- function(selection, input, env) {
   mentioned <- obj_names[
     obj_names %in%
       selected_variables(selection) |
-      unname(vapply(obj_names, grepl, logical(1), x = input))
+      unname(vapply(obj_names, grepl, logical(1), x = input, fixed = TRUE))
   ]
 
   res <- describe_variables(mentioned, env)
